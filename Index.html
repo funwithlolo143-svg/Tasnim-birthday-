@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD Tasnim!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #050505;
+            color: white;
+            font-family: 'Dancing Script', cursive;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .neon-text {
+            font-size: 2.2rem;
+            color: #fff;
+            text-shadow: 0 0 10px #fff, 0 0 20px #00d2ff, 0 0 30px #00d2ff;
+            margin: 20px;
+        }
+
+        #year-counter {
+            font-size: 3.8rem;
+            color: #00f2fe;
+            text-shadow: 0 0 25px #00f2fe;
+        }
+
+        .sub-text {
+            font-size: 1.6rem;
+            margin: 10px;
+            color: #f0f0f0;
+        }
+
+        .gift-container {
+            margin-top: 40px;
+            cursor: pointer;
+        }
+
+        .gift-box {
+            font-size: 90px;
+            filter: drop-shadow(0 0 20px #ff007f);
+            animation: bounce 1.2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .hidden { display: none; }
+
+        .wish-card {
+            font-size: 2rem;
+            margin: 25px;
+            color: #ffccff;
+            text-shadow: 0 0 5px #ff66cc;
+            transition: all 0.5s ease;
+        }
+
+        button {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #00d2ff;
+            padding: 12px 25px;
+            color: white;
+            border-radius: 30px;
+            font-family: sans-serif;
+            margin: 10px;
+            cursor: pointer;
+            box-shadow: 0 0 15px #00d2ff;
+        }
+
+        canvas { position: fixed; top: 0; left: 0; pointer-events: none; }
+    </style>
+</head>
+<body>
+
+    <div id="intro">
+        <div class="neon-text">10:03:<span id="year-counter">2008</span></div>
+        <div class="sub-text">Happy Birthday My Jamailpuira Bestie ✨</div>
+        <div class="sub-text" style="color: #ff99cc; font-size: 1.2rem;">Thukku Mun er bestie 🎁</div>
+        
+        <div class="gift-container" onclick="openGift()">
+            <div class="gift-box">🎁</div>
+            <p style="font-family: sans-serif; font-size: 0.9rem; letter-spacing: 1px;">Click to open it, there must be a surprise!</p>
+        </div>
+    </div>
+
+    <div id="surprise-section" class="hidden">
+        <h1 class="neon-text">🎉 Happy Birthday Tasnim! 🎈</h1>
+        <div id="wish-display" class="wish-card"></div>
+        
+        <div id="games" class="hidden" style="margin-top: 30px;">
+            <p style="font-family: sans-serif;">Choto ekta game!</p>
+            <button onclick="alert('তোর সব স্বপ্ন সত্যি হোক তাসনিম! ✨')">Luck Test</button>
+            <button onclick="alert('তোর জন্য এক বালতি ভালোবাসা আর দোয়া! ❤️')">Love Test</button>
+            <button onclick="alert('আগামী দিনগুলো তোর হাসির শব্দে মুখরিত হোক! 😊')">Future Test</button>
+            <button onclick="alert('সারা জীবন এইভাবেই আমার পাশে থাকিস পাগলটা! 🫂')">Bond Test</button>
+        </div>
+    </div>
+
+    <audio id="bg-music">
+        <source src="http://googleusercontent.com/file_content/4" type="audio/mpeg">
+    </audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // Year Counter
+        let yearElement = document.getElementById('year-counter');
+        let currentYear = 2008;
+        let countInterval = setInterval(() => {
+            if (currentYear >= 2026) clearInterval(countInterval);
+            else { currentYear++; yearElement.innerText = currentYear; }
+        }, 120);
+
+        // All wishes combined
+        const wishes = [
+            "শুভ জন্মদিন তাসনিম! 🎂",
+            "তোর মতো এক পিস ফ্রেন্ড পাওয়া ভাগ্যের ব্যাপার। 😂",
+            "দোয়া করি তোর দিনগুলো হাসিখুশিতে কাটুক। ✨",
+            "সবসময় পাশে থাকিস, পাগলি একটা! ❤️",
+            "তোর সব আবদার যেন পূরণ হয়! 🎈",
+            "জামাইলপুইরা বেস্টি আমার, সারাজীবন এইভাবেই জ্বালিয়ে যাস! 😂",
+            "তোর হাসিমাখা মুখটা যেন সবসময় এমনই থাকে। 🥂",
+            "শুভ জন্মদিন! তুই আমার সেই বন্ধু যার সাথে কথা না বললে দিনটাই অসম্পূর্ণ। 🌸",
+            "তুক্কু মুনের বেস্টি হওয়ার জন্য তোকে স্পেশাল ট্রিট দিতেই হবে! 🎁",
+            "হয়তো আমাদের প্রতিদিন কথা হয় না, কিন্তু তুই সবসময় আমার দোয়ায় আছিস। ✨",
+            "তুই যখন হাসিস, পৃথিবীটা একটু বেশি সুন্দর মনে হয়। ❤️",
+            "তোর সব না বলা কষ্টগুলো যেন হাসিতে পরিণত হয়। 🌸",
+            "থুক্কু মুনের বেস্টি হওয়ার জন্য তোকে আজকের দিনে অনেকগুলো ভার্চুয়াল হাগ! 🤗",
+            "তুই আছিস বলেই আমার দিনগুলো একটু বেশি রঙিন। লাভ ইউ দোস্ত! ❤️"
+        ];
+
+        let wishIndex = 0;
+
+        function showWishes() {
+            if (wishIndex < wishes.length) {
+                document.getElementById('wish-display').innerText = wishes[wishIndex];
+                wishIndex++;
+                setTimeout(showWishes, 3500); 
+            } else {
+                document.getElementById('games').classList.remove('hidden');
+            }
+        }
+
+        function openGift() {
+            document.getElementById('bg-music').play().catch(e => console.log("Music play failed", e));
+            
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+
+            document.getElementById('intro').style.display = 'none';
+            document.getElementById('surprise-section').classList.remove('hidden');
+            
+            showWishes();
+        }
+    </script>
+</body>
+</html>
